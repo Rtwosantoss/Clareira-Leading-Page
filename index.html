@@ -253,6 +253,8 @@ footer .mail{display:block;margin-top:10px;user-select:all}
   .hero h1 em::after{transform:scaleX(1)}
 }
 </style>
+<!-- Cakto: conta as visitas e leva a origem do anúncio (UTM) até o checkout -->
+<script src="https://api.cakto.com.br/api/product/checkout/tracker.js" async></script>
 </head>
 <body>
 
@@ -543,8 +545,8 @@ var LINK_APP='https://clareira.selo-lgpd.workers.dev/';
   var COLORS=['#E8453C','#E8742A','#F4B93B','#8BC34A','#2F7A4C','#4DA6D6','#7C4DFF','#C2417A','#8B5A2B','#FFF4E6'];
   function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2600);}
   function burst(x,y){if(reduce)return;for(var i=0;i<22;i++){var b=D.createElement('i');b.className='bit';b.style.background=COLORS[i%COLORS.length];b.style.left=x+'px';b.style.top=y+'px';D.body.appendChild(b);var a=Math.random()*Math.PI*2,v=90+Math.random()*160;b.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+120)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(b);}}
-  /* links de compra e do app */
-  $$('[data-buy]').forEach(function(a){a.addEventListener('click',function(e){var r=a.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);if(LINK_COMPRA){e.preventDefault();window.open(LINK_COMPRA,'_blank','noopener');}else if(a.getAttribute('href')==='#'){e.preventDefault();toast('O link de compra ainda não foi configurado.');}});});
+  /* links de compra e do app (o checkout fica no href para o rastreador da Cakto encontrar) */
+  $$('[data-buy]').forEach(function(a){if(LINK_COMPRA){a.href=LINK_COMPRA;a.target='_blank';a.rel='noopener';}a.addEventListener('click',function(e){var r=a.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);if(a.getAttribute('href')==='#'){e.preventDefault();toast('O link de compra ainda não foi configurado.');}});});
   $$('[data-app]').forEach(function(a){if(LINK_APP){a.href=LINK_APP;a.target='_blank';a.rel='noopener';}});
   /* barra de progresso e barra fixa */
   var hero=$('#hero'),sticky=$('#sticky'),prog=$('#prog'),fls=$$('.fl'),ticking=false;
